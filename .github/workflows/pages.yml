@@ -28,6 +28,7 @@ jobs:
           sed -i 's#https://pg-lock-check.surge.sh#https://yamen-morgan1213.github.io#g' public/*.html
           printf 'User-agent: *\nAllow: /\nSitemap: https://yamen-morgan1213.github.io/sitemap.xml\n' > public/robots.txt
           printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://yamen-morgan1213.github.io/</loc><priority>1.0</priority></url>\n<url><loc>https://yamen-morgan1213.github.io/sample-report.html</loc><priority>0.8</priority></url>\n<url><loc>https://yamen-morgan1213.github.io/sample-report-index-swap.html</loc><priority>0.8</priority></url>\n</urlset>\n' > public/sitemap.xml
+          printf 'google-site-verification: googled86e6b2518bc648c.html\n' > public/googled86e6b2518bc648c.html
           ls -l public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

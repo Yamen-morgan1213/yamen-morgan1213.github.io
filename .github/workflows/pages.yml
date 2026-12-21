@@ -1,3 +1,4 @@
+# rebuild trigger: 2026-12-21 reports
 name: Deploy site to Pages
 on:
   push:

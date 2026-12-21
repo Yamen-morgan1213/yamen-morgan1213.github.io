@@ -1,0 +1,37 @@
+name: Deploy site to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the static site
+        run: |
+          mkdir -p public
+          for f in index.html sample-report.html sample-report-index-swap.html; do
+            curl -fsSL "https://pg-lock-check.surge.sh/$f" -o "public/$f"
+          done
+          sed -i 's#https://pg-lock-check.nekoweb.org#https://yamen-morgan1213.github.io#g' public/*.html
+          sed -i 's#https://pg-lock-check.surge.sh#https://yamen-morgan1213.github.io#g' public/*.html
+          printf 'User-agent: *\nAllow: /\nSitemap: https://yamen-morgan1213.github.io/sitemap.xml\n' > public/robots.txt
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://yamen-morgan1213.github.io/</loc><priority>1.0</priority></url>\n<url><loc>https://yamen-morgan1213.github.io/sample-report.html</loc><priority>0.8</priority></url>\n<url><loc>https://yamen-morgan1213.github.io/sample-report-index-swap.html</loc><priority>0.8</priority></url>\n</urlset>\n' > public/sitemap.xml
+          ls -l public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

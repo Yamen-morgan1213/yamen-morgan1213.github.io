@@ -1,4 +1,4 @@
-# rebuild trigger: 2026-12-21 reports 2
+# rebuild trigger: 2026-12-25 share pages
 name: Deploy site to Pages
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
       - name: Build the static site
         run: |
           mkdir -p public/reports
-          for f in index.html sample-report.html sample-report-index-swap.html; do
+          for f in index.html r.html sample-report.html sample-report-index-swap.html; do
             curl -fsSL "https://pg-lock-check.surge.sh/$f" -o "public/$f"
           done
           for f in index cal-com-drop-workflow-tables documenso-lowercase-user-emails langfuse-gateway-policies documenso-webhook-version-and-events; do
